@@ -53,6 +53,7 @@ def Formula.DistFree : Formula Agent Atom → Prop
 
 variable {M : Model World Agent Atom} {N : Model World' Agent Atom} {Z : World → World' → Prop}
 
+/-- The converse of a bisimulation is a bisimulation. -/
 theorem Bisimulation.symm (hZ : Bisimulation M N Z) : Bisimulation N M fun w' w => Z w w' where
   atom h p := (hZ.atom h p).symm
   forth h hv := hZ.back h hv

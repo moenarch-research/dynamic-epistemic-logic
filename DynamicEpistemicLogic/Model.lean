@@ -105,18 +105,22 @@ theorem rel_restrict {o : Operator Agent} (ho : ∀ G, o ≠ .common G) {w v : {
   | everyone G => rfl
   | dist G => rfl
 
+/-- Restriction to a set of worlds preserves reflexivity. -/
 theorem reflexive_restrict {a : Agent} (h : (M.agent a).Reflexive) :
     ((M.restrict P).agent a).Reflexive :=
   fun w => h w
 
+/-- Restriction to a set of worlds preserves symmetry. -/
 theorem symmetric_restrict {a : Agent} (h : (M.agent a).Symmetric) :
     ((M.restrict P).agent a).Symmetric :=
   fun w v => h w v
 
+/-- Restriction to a set of worlds preserves transitivity. -/
 theorem transitive_restrict {a : Agent} (h : (M.agent a).Transitive) :
     ((M.restrict P).agent a).Transitive :=
   fun w v u => h w v u
 
+/-- Restriction to a set of worlds preserves the Euclidean condition. -/
 theorem euclidean_restrict {a : Agent} (h : (M.agent a).Euclidean) :
     ((M.restrict P).agent a).Euclidean :=
   fun w v u => h w v u

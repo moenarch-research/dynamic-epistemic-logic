@@ -125,6 +125,8 @@ variable (M : Model World Agent Atom) (w : World) (φ ψ : Formula Agent Atom)
 @[simp] theorem sat_op (o : Operator Agent) :
     Sat M w (.op o φ) ↔ ∀ v, (M.rel o).access w v → Sat M v φ := Iff.rfl
 
+/-- The truth condition of `[φ] ψ`: if `φ` is true at `w`, then `ψ` is true at `w` in the model
+restricted to the worlds with `φ`. -/
 theorem sat_announce : Sat M w (.announce φ ψ) ↔
     ∀ h : Sat M w φ, Sat (M.restrict fun v => Sat M v φ) ⟨w, h⟩ ψ := Iff.rfl
 

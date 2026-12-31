@@ -186,6 +186,8 @@ theorem sat_translate (M : Model World Agent Atom) (w : World) (φ : Formula Age
     exact (sat_push M w _ _).trans <| (sat_announce_congr (ih₁ M) w _).trans <|
       forall_congr' fun _ => ih₂ _ _
 
+/-- Pushing an announcement of `φ` through `ψ` gives a formula without announcements, if neither
+formula has one and `ψ` has no common knowledge. -/
 theorem announcementFree_push {φ ψ : Formula Agent Atom} (hφ : φ.AnnouncementFree)
     (hψ : ψ.AnnouncementFree) (hψ' : ψ.CommonFree) : (push φ ψ).AnnouncementFree := by
   induction ψ with
@@ -200,6 +202,7 @@ theorem announcementFree_push {φ ψ : Formula Agent Atom} (hφ : φ.Announcemen
     | dist G => exact ⟨hφ, ih hψ hψ'⟩
   | announce ψ χ => exact hψ.elim
 
+/-- Pushing an announcement of `φ` through `ψ` does not introduce common knowledge. -/
 theorem commonFree_push {φ ψ : Formula Agent Atom} (hφ : φ.CommonFree) (hψ : ψ.CommonFree) :
     (push φ ψ).CommonFree := by
   induction ψ with
