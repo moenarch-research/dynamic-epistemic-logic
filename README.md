@@ -4,6 +4,8 @@
 
 Public announcements and action models for several agents, in Lean 4 on top of Mathlib and [modal-logic](https://github.com/moenarch-research/modal-logic), with the muddy children puzzle for any number of children.
 
+**[Tour with examples](https://moenarch-research.github.io/dynamic-epistemic-logic/)** · [all definitions and theorems](https://moenarch-research.github.io/dynamic-epistemic-logic/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -52,6 +54,15 @@ Missing are:
 * belief revision, and changes of facts.
 
 Knowledge can be about any accessibility relation. That it is an equivalence relation, as in S5, is a hypothesis where it is needed. `Successful` therefore means success on all models, which is more than the success on S5 models of van Ditmarsch and Kooi.
+
+## Related work
+
+* [paulaneeley/modal](https://github.com/paulaneeley/modal) and [ljt12138/Formalization-PAL](https://github.com/ljt12138/Formalization-PAL), both in Lean 3, treat public announcements over S5 without common knowledge. Both translate announcements away and prove completeness of S5; the first also has a complete proof system with announcements.
+* [formal-papers-2017](https://github.com/google-deepmind/formal-papers-2017) and [formal-papers-2018](https://github.com/google-deepmind/formal-papers-2018) contain, in Lean 4, *Quantifying over Boolean announcements* (arXiv 1712.05310) and *Coalition and Group Announcement Logic* (arXiv 1810.02769). These logics speak about all announcements of a kind, and have proof systems with completeness theorems, which are missing here.
+* [formal-papers](https://github.com/google-deepmind/formal-papers), the library behind these papers, has product updates with action models in `PaperLib.Logic.NeighborhoodModal.ActionModel`, and proves that they preserve bisimilarity.
+* [chapmanbe/gamen-lean](https://github.com/chapmanbe/gamen-lean) has a program for product updates with action models, for use in clinical guidelines.
+
+This library works with models only. What it adds to these is common and distributed knowledge, positive formulas, the reduction for action models, and the muddy children for any number of children.
 
 ## Checks
 
