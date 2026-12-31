@@ -1,0 +1,87 @@
+# dynamic-epistemic-logic
+
+[![CI](https://github.com/moenarch-research/dynamic-epistemic-logic/actions/workflows/ci.yml/badge.svg)](https://github.com/moenarch-research/dynamic-epistemic-logic/actions/workflows/ci.yml)
+
+Public announcements and action models for several agents, in Lean 4 on top of Mathlib and [modal-logic](https://github.com/moenarch-research/modal-logic), with the muddy children puzzle for any number of children.
+
+## Contents
+
+| Module | What it covers |
+| --- | --- |
+| [`DynamicEpistemicLogic.Model`](DynamicEpistemicLogic/Model.lean) | models with one relation for each agent; the relations of everyone’s, common and distributed knowledge; restriction, which keeps S5 but not seriality |
+| [`DynamicEpistemicLogic.Formula`](DynamicEpistemicLogic/Formula.lean) | formulas with announcements, truth and validity; laws and induction for common knowledge |
+| [`DynamicEpistemicLogic.Announcement`](DynamicEpistemicLogic/Announcement.lean) | the reduction axioms, and the translation that removes announcements from formulas without common knowledge; common knowledge after an announcement |
+| [`DynamicEpistemicLogic.Success`](DynamicEpistemicLogic/Success.lean) | Moore sentences are not successful; positive formulas are preserved and successful; success on S5 models and on all models differ |
+| [`DynamicEpistemicLogic.Bisimulation`](DynamicEpistemicLogic/Bisimulation.lean) | truth without distributed knowledge is invariant under bisimulation; distributed knowledge is not |
+| [`DynamicEpistemicLogic.Decide`](DynamicEpistemicLogic/Decide.lean) | truth in a finite model is decidable |
+| [`DynamicEpistemicLogic.MuddyChildren`](DynamicEpistemicLogic/MuddyChildren.lean) | the solution of the puzzle for `n` children, of whom `k` are muddy |
+| [`DynamicEpistemicLogic.ActionModel`](DynamicEpistemicLogic/ActionModel.lean) | product update with action models; reduction for knowledge; public announcements and secrets as special cases |
+
+Groups of agents are finite sets. Common knowledge is truth at all worlds that can be reached in any number of steps, including none. `announceAll L ψ` says that `ψ` is true after the announcements in the list `L`.
+
+For example:
+
+```lean
+theorem muddy_children {k : ℕ} {s : Finset (Fin n)} (hs : s.card = k + 1) :
+    ¬ Sat (muddyModel n) s (announceAll (rounds n k) .falsum) ∧
+      (∀ r < k, Sat (muddyModel n) s (announceAll (rounds n r) (nobodyKnows n))) ∧
+      ∀ i, (Sat (muddyModel n) s (announceAll (rounds n k) (know i (.atom i))) ↔ i ∈ s) ∧
+        Sat (muddyModel n) s (announceAll (rounds n k) (neg (know i (neg (.atom i)))))
+```
+
+## Use
+
+Add this to `lakefile.toml`:
+
+```toml
+[[require]]
+name = "DynamicEpistemicLogic"
+git = "https://github.com/moenarch-research/dynamic-epistemic-logic"
+rev = "v0.1.0"
+```
+
+Then `import DynamicEpistemicLogic`, or a single module. Version 0.1.0 is built with Lean 4.37.1 and Mathlib v4.37.1. Names may still change before 1.0.
+
+## Scope
+
+Missing are:
+
+* a proof system. The reduction axioms are proved valid, but there is no completeness theorem;
+* a proof that announcements add expressive power when common knowledge is present. The translation stops at common knowledge;
+* action models as operators of the language, and their composition. `ActionModel` works on models only;
+* belief revision, and changes of facts.
+
+Knowledge can be about any accessibility relation. That it is an equivalence relation, as in S5, is a hypothesis where it is needed. `Successful` therefore means success on all models, which is more than the success on S5 models of van Ditmarsch and Kooi.
+
+## Checks
+
+CI builds the library with warnings as errors, runs the Batteries linters, and replays the proofs with `leanchecker`. A test makes sure that every declaration uses at most Lean’s standard axioms `propext`, `Classical.choice` and `Quot.sound`, so there is no `sorry`.
+
+A second workflow runs `lake check --paranoid`. It replays the library, with everything it uses from Lean and Mathlib, through Lean’s kernel and the independent checkers lean4lean, nanoda, con-leche and con-ron.
+
+To run the checks yourself:
+
+```sh
+lake exe cache get
+lake build --wfail
+lake test
+lake lint
+lake check --paranoid # slow, needs bubblewrap
+```
+
+## References
+
+* J. Plaza, *Logics of public communications*, 1989
+* R. Fagin, J. Y. Halpern, Y. Moses and M. Y. Vardi, *Reasoning About Knowledge*, 1995
+* A. Baltag, L. S. Moss and S. Solecki, *The logic of public announcements, common knowledge, and private suspicions*, 1998
+* H. van Ditmarsch and B. Kooi, *The secret of my success*, Synthese 151, 2006
+* H. van Ditmarsch, W. van der Hoek and B. Kooi, *Dynamic Epistemic Logic*, 2007
+* F. Roelofsen, *Distributed knowledge*, Journal of Applied Non-Classical Logics 17, 2007
+
+## Origin
+
+Written for moenarch-research.
+
+## Licence
+
+[Apache 2.0](LICENSE)

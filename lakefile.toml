@@ -1,0 +1,26 @@
+name = "DynamicEpistemicLogic"
+version = "0.1.0"
+description = "Dynamic epistemic logic: public announcements, common and distributed knowledge, action models and the muddy children"
+keywords = ["logic", "modal logic", "epistemic logic", "public announcement logic"]
+homepage = "https://github.com/moenarch-research/dynamic-epistemic-logic"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["DynamicEpistemicLogic"]
+testDriver = "DynamicEpistemicLogicTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "ModalLogic"
+git = "https://github.com/moenarch-research/modal-logic"
+rev = "v0.1.0"
+
+[[lean_lib]]
+name = "DynamicEpistemicLogic"
+
+[[lean_lib]]
+name = "DynamicEpistemicLogicTest"
+globs = ["DynamicEpistemicLogicTest.+"]
