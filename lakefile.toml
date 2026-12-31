@@ -1,5 +1,5 @@
 name = "DynamicEpistemicLogic"
-version = "0.1.0"
+version = "0.2.0"
 description = "Dynamic epistemic logic: public announcements, common and distributed knowledge, action models and the muddy children"
 keywords = ["logic", "modal logic", "epistemic logic", "public announcement logic"]
 homepage = "https://moenarch-research.github.io/dynamic-epistemic-logic/"
@@ -16,7 +16,7 @@ relaxedAutoImplicit = false
 [[require]]
 name = "ModalLogic"
 git = "https://github.com/moenarch-research/modal-logic"
-rev = "v0.1.0"
+rev = "v0.2.0"
 
 [[lean_lib]]
 name = "DynamicEpistemicLogic"

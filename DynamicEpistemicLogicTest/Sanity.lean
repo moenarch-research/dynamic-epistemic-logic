@@ -41,6 +41,11 @@ example : Sat path 0 (everyone G p) ∧ ¬ Sat path 0 (everyone G (everyone G p)
     ¬ Sat path 0 (common G p) ∧ ¬ Sat path 1 (everyone G p) ∧ Sat path 1 (know false p) ∧
     ¬ Sat path 1 (know true p) ∧ Sat path 1 (dist G p) := by decide
 
+/-- "Everyone knows", said once, is true at 0, and said twice it is false. Said no times it is the
+formula itself. So common knowledge fails at the second level. -/
+example : iterEveryone G 0 p = p ∧ Sat path 0 (iterEveryone G 1 p) ∧
+    ¬ Sat path 0 (iterEveryone G 2 p) := by decide
+
 /-- Restriction can create common knowledge, because it cuts paths: the exception in the theorem on
 restricted relations is needed. -/
 example : (path.rel (.common G)).access 0 2 ∧
@@ -62,6 +67,18 @@ example : (path.rel (.common G)).access 0 2 ∧
       rw [ih] at hxy
       exact hstep a y.1 hxy y.2
   exact absurd (key _ h) (by decide)
+
+/-- An isomorphism carries truth along. The model `path` is isomorphic to itself in only one
+direction: exchanging the ends changes the atom. -/
+example : ¬ ∃ e : path.Iso path, e.toEquiv 0 = 2 := fun ⟨e, h⟩ =>
+  absurd ((e.val_iff (w := 0) (p := ())).mpr (by decide)) (by
+    change ¬ path.val (e.toEquiv 0) ()
+    rw [h]; decide)
+
+/-- A homomorphism need not be an isomorphism, and it must respect the atom. The inclusion of the
+worlds 0 and 1 is one, and the map of all worlds to 0 is none. -/
+example : IsHom (path.restrict (· ≠ 2)) path Subtype.val ∧ ¬ IsHom path path fun _ => 0 :=
+  ⟨isHom_val _, fun h => absurd ((h.val (w := 2) (p := ())).mpr (by decide)) (by decide)⟩
 
 /-! ### The language -/
 
@@ -148,6 +165,16 @@ example : (announcement p).IsS5 ∧ ¬ (secret true p).IsS5 :=
 is left. -/
 example : ¬ ∃ q : {q : Fin 3 × Unit // Sat path q.1 ((announcement p).pre q.2)}, q.1.1 = 2 :=
   fun ⟨⟨⟨_, _⟩, hw⟩, h⟩ => hw h
+
+/-- Updating `path` with the announcement of `p` gives the restriction to the two worlds where `p`
+is true: the world stays the same, and the event is added. The model `path` itself has a world
+more, so it is not isomorphic to the updated model. -/
+example : (∀ w, ((updateAnnouncement path p).toEquiv w).1 = (w.1, ())) ∧
+    (∀ q, ((updateAnnouncement path p).toEquiv.symm q).1 = q.1.1) ∧
+    IsEmpty (path.Iso (path.update (announcement p))) := by
+  refine ⟨fun _ => rfl, fun _ => rfl, ⟨fun e => ?_⟩⟩
+  -- All three worlds would go to worlds with the atom, and 2 does not have it.
+  exact absurd ((e.val_iff (w := 2) (p := ())).mp (e.toEquiv 2).2) (by decide)
 
 /-! ### The muddy children -/
 

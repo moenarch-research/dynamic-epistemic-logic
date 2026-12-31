@@ -127,6 +127,8 @@ theorem Bisimulation.update {M : Model World Agent Atom} {N : Model World' Agent
 def announcement (φ : Formula Agent Atom) : ActionModel Unit Agent Atom :=
   ⟨fun _ => ⟨fun _ _ => True⟩, fun _ => φ⟩
 
+/-- In the action model of a public announcement the accessibility relations are equivalence
+relations. -/
 theorem isS5_announcement (φ : Formula Agent Atom) : (announcement φ).IsS5 :=
   ⟨fun _ _ => trivial, fun _ _ _ _ => trivial, fun _ _ _ _ _ _ => trivial⟩
 

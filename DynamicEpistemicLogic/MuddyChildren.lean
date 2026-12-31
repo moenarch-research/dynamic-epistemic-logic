@@ -53,6 +53,7 @@ def muddyModel (n : ℕ) : Model (Finset (Fin n)) (Fin n) (Fin n) where
   agent i := ⟨fun s t => s.erase i = t.erase i⟩
   val s i := i ∈ s
 
+/-- In the model of the muddy children the accessibility relations are equivalence relations. -/
 theorem isS5_muddyModel (n : ℕ) : (muddyModel n).IsS5 :=
   ⟨fun _ _ => rfl, fun _ _ _ => Eq.symm, fun _ _ _ _ => Eq.trans⟩
 
@@ -75,6 +76,7 @@ def rounds (n r : ℕ) : List (Formula (Fin n) (Fin n)) :=
 abbrev moreThan (n r : ℕ) : Model {s : Finset (Fin n) // r < s.card} (Fin n) (Fin n) :=
   (muddyModel n).restrict fun s => r < s.card
 
+/-- "At least one child is muddy" is true at the nonempty sets of muddy children. -/
 theorem sat_someMuddy {s : Finset (Fin n)} : Sat (muddyModel n) s (someMuddy n) ↔ 0 < s.card := by
   simp [someMuddy, muddyModel, Finset.card_pos, Finset.Nonempty]
 

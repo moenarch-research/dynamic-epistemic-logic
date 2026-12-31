@@ -69,6 +69,7 @@ theorem valid_announce_moore (a : Agent) (p : Atom) :
 def ignorance (Agent : Type v) (Atom : Type w) : Model Bool Agent Atom :=
   ⟨fun _ => ⟨fun _ _ => True⟩, fun w _ => w = true⟩
 
+/-- In the model of ignorance the accessibility relations are equivalence relations. -/
 theorem isS5_ignorance : (ignorance Agent Atom).IsS5 :=
   ⟨fun _ _ => trivial, fun _ _ _ _ => trivial, fun _ _ _ _ _ _ => trivial⟩
 
@@ -136,6 +137,8 @@ structure IsHom (M : Model World Agent Atom) (N : Model World' Agent Atom) (f : 
 
 variable {M : Model World Agent Atom} {N : Model World' Agent Atom} {f : World → World'}
 
+/-- A homomorphism preserves the relation of every operator, among them the one for common
+knowledge. -/
 theorem IsHom.rel (hf : IsHom M N f) (o : Operator Agent) {w v : World}
     (h : (M.rel o).access w v) : (N.rel o).access (f w) (f v) := by
   cases o with

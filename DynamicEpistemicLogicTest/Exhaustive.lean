@@ -73,6 +73,15 @@ announcement keeps every world on a path to a world without `p`. -/
   (conj p (everyone {false, true} (common {false, true} p))))
 #guard everywhere (.imp (common {false, true} p) (everyone {false, true} p))
 #guard !everywhere (.imp (everyone {false, true} p) (common {false, true} p))
+
+/-! With two worlds, common knowledge is what is true and known by everyone. Neither of the two
+levels alone is enough. -/
+
+#guard everywhere (.iff (common {false, true} p)
+  (conj (iterEveryone {false, true} 0 p) (iterEveryone {false, true} 1 p)))
+#guard (List.range 4).all fun n =>
+  everywhere (.imp (common {false, true} p) (iterEveryone {false, true} n p)) &&
+    !everywhere (.imp (iterEveryone {false, true} n p) (common {false, true} p))
 #guard !everywhere (.imp (dist {false, true} p) (know true p))
 
 end DynamicEpistemicLogicTest.Exhaustive
